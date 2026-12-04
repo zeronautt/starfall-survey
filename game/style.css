@@ -1,0 +1,239 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #050914;
+  color: #e8eefc;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+#scene {
+  position: fixed;
+  inset: 0;
+  display: block;
+}
+
+.hidden { display: none !important; }
+
+/* Top bar: fuel, crystals, worlds, time. */
+#hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding: 12px 20px;
+  background: linear-gradient(rgba(5, 9, 20, 0.85), rgba(5, 9, 20, 0));
+  pointer-events: none;
+  z-index: 5;
+}
+
+.hud-block {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hud-right { margin-left: auto; }
+
+.hud-label {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9fb2d8;
+  white-space: nowrap;
+}
+
+.hud-value {
+  font-size: 17px;
+  font-weight: 650;
+}
+
+#fuel-block { min-width: 230px; }
+
+#fuel-bar {
+  width: 130px;
+  height: 12px;
+  border: 1px solid #4a5a7a;
+  border-radius: 6px;
+  background: rgba(10, 16, 34, 0.8);
+  overflow: hidden;
+}
+
+#fuel-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #37b6ff, #7de3ff);
+  transition: width 0.2s linear;
+}
+
+#fuel-fill.low { background: linear-gradient(90deg, #ff5a3c, #ffb03c); }
+
+/* Discovery log, right hand side. */
+#log-panel {
+  position: fixed;
+  top: 64px;
+  right: 16px;
+  width: 288px;
+  max-height: calc(100% - 96px);
+  overflow-y: auto;
+  padding: 14px 16px;
+  background: rgba(6, 12, 28, 0.78);
+  border: 1px solid rgba(127, 168, 224, 0.35);
+  border-radius: 12px;
+  backdrop-filter: blur(3px);
+  z-index: 5;
+}
+
+#log-panel h2 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #9fe8b4;
+}
+
+#log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#log-list li {
+  padding: 9px 0;
+  border-top: 1px solid rgba(127, 168, 224, 0.18);
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #c6d2ea;
+}
+
+#log-list li:first-child { border-top: none; }
+
+#log-list li strong {
+  color: #ffffff;
+  font-size: 14.5px;
+}
+
+#log-list li.empty {
+  color: #8fa1c2;
+  font-style: italic;
+}
+
+#log-count {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  color: #9fb2d8;
+}
+
+/* Toast that lands when a scan completes. */
+#scan-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 88px;
+  transform: translateX(-50%) translateY(12px);
+  padding: 10px 20px;
+  background: rgba(6, 20, 14, 0.88);
+  border: 1px solid rgba(159, 232, 180, 0.55);
+  border-radius: 999px;
+  color: #c9f5d6;
+  font-size: 15px;
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+  z-index: 6;
+}
+
+#scan-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+#pause-banner {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 14px 28px;
+  background: rgba(6, 12, 28, 0.9);
+  border: 1px solid rgba(127, 168, 224, 0.5);
+  border-radius: 12px;
+  font-size: 18px;
+  z-index: 7;
+}
+
+/* Title and win screens. */
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4, 7, 18, 0.55);
+  z-index: 10;
+}
+
+.panel {
+  max-width: 560px;
+  margin: 0 20px;
+  padding: 34px 40px 30px;
+  text-align: center;
+  background: rgba(6, 12, 28, 0.92);
+  border: 1px solid rgba(127, 168, 224, 0.45);
+  border-radius: 16px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+}
+
+.panel h1 {
+  margin: 0 0 6px;
+  font-size: 44px;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+}
+
+.panel .tagline {
+  margin: 0 0 16px;
+  font-size: 16.5px;
+  color: #a9c4ef;
+}
+
+.panel p {
+  font-size: 15px;
+  line-height: 1.55;
+  color: #d5deef;
+}
+
+.howto {
+  list-style: none;
+  margin: 18px 0 22px;
+  padding: 0;
+  font-size: 14.5px;
+  line-height: 1.9;
+  color: #c6d2ea;
+}
+
+.howto strong { color: #ffffff; }
+
+#start-button {
+  padding: 13px 34px;
+  font-size: 17px;
+  font-weight: 650;
+  color: #06101f;
+  background: linear-gradient(180deg, #8fd8ff, #4aa8e8);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+#start-button:hover { filter: brightness(1.1); }
+
+.win-stats {
+  font-size: 18px !important;
+  color: #ffffff;
+}
+
+.win-stats strong { color: #9fe8b4; }

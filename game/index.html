@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starfall Survey</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<header id="hud">
+  <div class="hud-block" id="fuel-block">
+    <span class="hud-label">Fuel</span>
+    <div id="fuel-bar"><div id="fuel-fill"></div></div>
+    <span id="fuel-text">100%</span>
+  </div>
+  <div class="hud-block">
+    <span class="hud-label">Helium-3</span>
+    <span class="hud-value" id="crystal-count">0</span>
+  </div>
+  <div class="hud-block">
+    <span class="hud-label">Worlds</span>
+    <span class="hud-value" id="world-count">0 / 6</span>
+  </div>
+  <div class="hud-block">
+    <span class="hud-label">Time</span>
+    <span class="hud-value" id="time">00:00</span>
+  </div>
+  <div class="hud-block hud-right">
+    <span class="hud-label">Sound (M)</span>
+    <span class="hud-value" id="sound-state">off</span>
+  </div>
+</header>
+
+<aside id="log-panel">
+  <h2>Discovery log</h2>
+  <ul id="log-list"></ul>
+  <p id="log-count"></p>
+</aside>
+
+<div id="scan-toast"></div>
+
+<div id="pause-banner" class="hidden">Paused — press P to keep flying</div>
+
+<section id="title-screen" class="overlay">
+  <div class="panel">
+    <h1>Starfall Survey</h1>
+    <p class="tagline">Six worlds. One survey ship. A tank of fuel and a sky full of Helium-3.</p>
+    <p>Fly close to a planet to scan it. Collect the bright crystals to keep
+    your fuel up. Survey all six worlds to finish the run.</p>
+    <ul class="howto">
+      <li><strong>Arrows / WASD</strong> — thrust</li>
+      <li><strong>P</strong> — pause</li>
+      <li><strong>M</strong> — sound on / off</li>
+      <li><strong>R</strong> — fly again after the survey</li>
+    </ul>
+    <button id="start-button" type="button">Start survey</button>
+  </div>
+</section>
+
+<section id="win-screen" class="overlay hidden">
+  <div class="panel">
+    <h1>Survey complete</h1>
+    <p class="tagline">All six worlds mapped. The Starfall charts a new corner of the sky.</p>
+    <p class="win-stats">Time <strong id="win-time">00:00</strong> &nbsp;·&nbsp;
+    Helium-3 collected <strong id="win-crystals">0</strong></p>
+    <p>Press R to fly the survey again.</p>
+  </div>
+</section>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
